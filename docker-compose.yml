@@ -1,0 +1,10 @@
+# Local AWS emulation: only DynamoDB is needed. Image pinned to a community version that needs no auth token.
+services:
+  localstack:
+    image: localstack/localstack:3.8
+    container_name: santa-localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=dynamodb
+      - DEBUG=0

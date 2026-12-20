@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-cream text-pine font-sans antialiased; }
+  h1, h2, h3 { @apply font-display; }
+}
+
+@keyframes fall { 0% { transform: translateY(-10vh) translateX(0); opacity: 0; } 10% { opacity: .8; } 100% { transform: translateY(105vh) translateX(30px); opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes unwrap { 0% { transform: scale(.7) rotate(-4deg); opacity: 0; } 70% { transform: scale(1.05) rotate(1deg); } 100% { transform: none; opacity: 1; } }
+.snow { position: fixed; top: 0; color: #fff; pointer-events: none; animation: fall linear infinite; z-index: 0; text-shadow: 0 0 4px rgba(15,61,46,.25); }
+.rise { animation: rise .5s ease both; }
+.unwrap { animation: unwrap .7s ease both; }
+
+@layer components {
+  .card { @apply rounded-2xl bg-white/90 p-6 shadow-lg shadow-pine/10 ring-1 ring-gold/30 backdrop-blur; }
+  .btn { @apply inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold transition active:scale-95 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-red { @apply btn bg-crimson text-cream shadow hover:bg-crimson-dark; }
+  .btn-green { @apply btn bg-pine text-cream shadow hover:bg-pine-light; }
+  .btn-gold { @apply btn bg-gold text-pine-dark shadow hover:bg-gold-light; }
+  .btn-ghost { @apply btn border border-pine/30 bg-transparent text-pine hover:bg-pine/5; }
+  .input { @apply w-full rounded-xl border border-pine/20 bg-cream px-4 py-2.5 text-sm outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/40; }
+  .label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-pine/70; }
+  .badge { @apply inline-block rounded-full px-3 py-1 text-xs font-semibold; }
+}

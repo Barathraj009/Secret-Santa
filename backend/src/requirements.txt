@@ -1,0 +1,2 @@
+# Intentionally empty: boto3 is provided by the AWS Lambda Python runtime.
+# Local development installs it via backend/requirements.txt.

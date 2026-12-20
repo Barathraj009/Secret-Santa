@@ -1,0 +1,26 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+env.json
+!env.json.example
+
+# Dependencies & build outputs
+node_modules/
+dist/
+frontend/dist/
+.aws-sam/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local runtime data & logs
+.local/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
